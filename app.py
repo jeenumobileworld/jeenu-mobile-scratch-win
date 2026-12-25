@@ -12,7 +12,7 @@ app.secret_key = os.environ.get("SECRET_KEY", "CHANGE_THIS_SECRET_BEFORE_DEPLOYI
 DB = os.environ.get("DATABASE_PATH", "jeenu.db")
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASSWORD_HASH = os.environ.get("ADMIN_PASSWORD_HASH", "")
-PRIZES = [(10, 60), (20, 25), (50, 12), (100, 3)]
+PRIZES = [(30, 25), (50, 20), (75, 17), (100, 13), (125, 9), (150, 7), (175, 5), (200, 4)]
 
 def db():
     con = sqlite3.connect(DB, timeout=20)
@@ -41,7 +41,7 @@ def init_db():
             con.execute("INSERT INTO admins VALUES (?,?)", (ADMIN_USER, ADMIN_PASSWORD_HASH))
 
 def choose_prize():
-    return random.choices([10, 20, 50, 100], weights=[60, 25, 12, 3], k=1)[0]
+    return random.choices([prize for prize, _ in PRIZES], weights=[weight for _, weight in PRIZES], k=1)[0]
 
 def admin_required(fn):
     @wraps(fn)
@@ -157,3 +157,4 @@ with app.app_context():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
+    
