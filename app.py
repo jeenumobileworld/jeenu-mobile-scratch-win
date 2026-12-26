@@ -12,7 +12,7 @@ app.secret_key = os.environ.get("SECRET_KEY", "CHANGE_THIS_SECRET_BEFORE_DEPLOYI
 DB = os.environ.get("DATABASE_PATH", "jeenu.db")
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASSWORD_HASH = os.environ.get("ADMIN_PASSWORD_HASH", "")
-PRIZES = [(30, 25), (50, 20), (75, 17), (100, 13), (125, 9), (150, 7), (175, 5), (200, 4)]
+PRIZES = [(30, 35), (50, 25), (75, 18), (100, 10), (125, 5), (150, 3), (175, 2), (200, 2)]
 
 def db():
     con = sqlite3.connect(DB, timeout=20)
